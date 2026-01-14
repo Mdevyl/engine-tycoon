@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Engine Tycoon: Ultimate Fix</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div><h1>⚙️ ENGINE TYCOON</h1></div>
+        <div class="money-badge">$<span id="money">0.00</span></div>
+    </header>
+
+    <div id="warning-msg">KAMYON KAPASİTESİ YETERSİZ!</div>
+
+    <div class="logistics-panel">
+        <div class="logistics-info">
+            <span>🚛 Kapasite: <strong style="color:#fff" id="truck-cap-display">2</strong> Birim</span>
+            <span>📦 Hız: x<span id="truck-speed-display">1.0</span></span>
+        </div>
+
+        <div class="capacity-meter">
+            <div style="font-size:20px;">🏭</div>
+            <div class="cap-bar-bg"><div class="cap-bar-fill" id="warehouse-bar"></div></div>
+            <div class="cap-text"><span id="warehouse-used">0</span> / <span id="warehouse-max">50</span></div>
+        </div>
+
+        <button class="btn-repair" id="btn-repair-all" onclick="repairFleet()" disabled>
+            🛠️ FİLO BAKIMI YAP (<span id="repair-cost">$0</span>)
+        </button>
+
+        <div class="logistics-controls" id="logistics-controls-container"></div>
+        <div class="fleet-status" id="fleet-status"></div>
+    </div>
+
+    <div id="factories-wrapper"></div>
+
+    <div class="new-factory-zone" onclick="buyNewFactory()">
+        <h2>+ YENİ FABRİKA SATIN AL</h2>
+        <div style="color: #ff9800; margin-top:5px;" id="newFactoryCost">Maliyet: $50,000</div>
+    </div>
+
+    <div class="phone-btn" id="phoneBtn" onclick="openPhone()">📱</div>
+    <div class="modal-overlay" id="phoneModal">
+        <div class="phone-screen">
+            <div style="position:absolute; top:10px; right:15px; cursor:pointer; font-weight:bold;" onclick="closePhone()">×</div>
+            <h3>📈 BORSA DURUMU</h3>
+            <div class="stock-value" id="stock-val">$0</div>
+            <button class="invest-btn" id="btn-invest" onclick="callInvestor()">YATIRIMCI ÇAĞIR (%3)</button>
+            <div id="invest-cooldown" style="font-size:11px; color:red; margin-top:5px;"></div>
+        </div>
+    </div>
+
+    <div id="log">> Sistem başlatıldı...</div>
+
+    <footer class="game-footer">
+        &copy; 2026 Engine Tycoon. Tüm Hakları Saklıdır (All Rights Reserved).
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
